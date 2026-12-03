@@ -1,23 +1,190 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight } from "lucide-react";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import consultationImg from "@/assets/consultation-calm.jpg";
+import heroImg from "@/assets/hero-lifestyle.jpg";
+import { Button } from "@/components/ui/button";
+import { APPROACH_STEPS, PILLARS, SITE_NAME } from "@/data/lifestyle-content";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: `${SITE_NAME} — Lifestyle geneeskunde` },
+      {
+        name: "description",
+        content:
+          "Lifestyle geneeskunde bij Praktijk Helder: wetenschappelijk onderbouwde begeleiding op voeding, beweging, slaap, stress en herstel.",
+      },
+      { property: "og:title", content: `${SITE_NAME} — Lifestyle geneeskunde` },
+      {
+        property: "og:description",
+        content:
+          "Gezondheid begint bij hoe je leeft. Ontdek de zes pijlers van lifestyle geneeskunde en plan een kennismaking.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <section className="relative flex min-h-[80vh] items-end overflow-hidden bg-hero-surface py-16 md:min-h-[86vh] md:items-center md:py-24">
+        <img
+          src={heroImg}
+          alt="Ochtendlicht over een rustig kustpad tussen berken en duingras"
+          className="absolute inset-0 h-full w-full object-cover object-center"
+        />
+        <div className="hero-scrim absolute inset-0" aria-hidden="true" />
+
+        <div className="container-editorial relative z-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-hero-muted">
+              Lifestyle geneeskunde
+            </p>
+            <h1 className="mt-4 text-5xl font-normal leading-[1.05] text-hero-foreground sm:text-6xl lg:text-7xl">
+              Gezondheid begint bij hoe je leeft.
+            </h1>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-hero-muted sm:text-lg">
+              Wetenschappelijk onderbouwde medische begeleiding die niet alleen symptomen
+              behandelt, maar werkt aan de dagelijkse oorzaken achter herstel en energie.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Button asChild variant="hero" size="lg">
+                <Link to="/contact">
+                  Plan een kennismaking
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </Button>
+              <Button asChild variant="heroOutline" size="lg">
+                <Link to="/pijlers">Ontdek de zes pijlers</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-28">
+        <div className="container-editorial grid gap-8 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-5">
+            <h2 className="text-3xl font-normal leading-tight text-foreground sm:text-4xl">
+              Medische zorg met ruimte voor de oorzaak
+            </h2>
+          </div>
+          <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:col-span-7 md:text-lg">
+            <p>
+              Veel aanhoudende klachten — van vermoeidheid en verstoorde slaap tot hoge
+              bloeddruk en stofwisselingsproblemen — hangen nauw samen met hoe we eten,
+              bewegen, rusten en omgaan met spanning.
+            </p>
+            <p>
+              Lifestyle geneeskunde gebruikt bewezen leefstijlinterventies als volwaardig
+              onderdeel van de behandeling. Praktisch, haalbaar en altijd afgestemd op jouw
+              medische situatie.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-band-tint py-16 md:py-28">
+        <div className="container-editorial">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-xl">
+              <h2 className="text-3xl font-normal leading-tight text-foreground sm:text-4xl">
+                De zes pijlers van leefstijlgeneeskunde
+              </h2>
+              <p className="mt-3 text-base text-muted-foreground">
+                Elke pijler beïnvloedt de andere. Samen vormen ze een praktisch kompas voor
+                duurzame gezondheid.
+              </p>
+            </div>
+            <Link
+              to="/pijlers"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
+            >
+              Lees de volledige uitleg
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {PILLARS.map((pillar) => (
+              <div
+                key={pillar.id}
+                className="rounded-lg border border-border bg-card p-6 transition-colors hover:border-primary/35"
+              >
+                <span className="text-xs font-medium tracking-wider text-highlight">
+                  {pillar.number}
+                </span>
+                <h3 className="mt-2.5 text-xl font-normal text-card-foreground">
+                  {pillar.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
+                  {pillar.shortText}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-16 md:py-28">
+        <div className="container-editorial grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-6">
+            <img
+              src={consultationImg}
+              alt="Lichte spreekkamer met eiken tafel, kop thee en uitzicht op groen"
+              className="aspect-4/3 w-full rounded-lg object-cover"
+            />
+          </div>
+
+          <div className="lg:col-span-6">
+            <h2 className="text-3xl font-normal leading-tight text-foreground sm:text-4xl">
+              Van inzicht naar blijvende gewoonten
+            </h2>
+            <ol className="mt-8 space-y-6">
+              {APPROACH_STEPS.map((item) => (
+                <li key={item.step} className="border-t border-border pt-5">
+                  <span className="text-xs font-medium uppercase tracking-wider text-highlight">
+                    {item.step}
+                  </span>
+                  <h3 className="mt-1 text-lg font-normal text-foreground">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <div className="mt-8">
+              <Button asChild variant="outline" size="lg">
+                <Link to="/aanpak">Bekijk onze aanpak</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-band-deep py-16 text-band-deep-foreground md:py-24">
+        <div className="container-editorial flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-normal sm:text-4xl">
+              Zet de eerste stap in jouw eigen tempo
+            </h2>
+            <p className="mt-3 text-base text-band-deep-muted">
+              Plan een vrijblijvend kennismakingsgesprek van 20 minuten om te bespreken wat
+              lifestyle geneeskunde voor jou kan betekenen.
+            </p>
+          </div>
+          <Button asChild variant="bandLight" size="lg">
+            <Link to="/contact">
+              Kennismaking aanvragen
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </>
   );
 }

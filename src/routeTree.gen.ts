@@ -10,33 +10,63 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AanpakRouteImport } from './routes/aanpak'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as PijlersRouteImport } from './routes/pijlers'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AanpakRoute = AanpakRouteImport.update({
+  id: '/aanpak',
+  path: '/aanpak',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PijlersRoute = PijlersRouteImport.update({
+  id: '/pijlers',
+  path: '/pijlers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aanpak': typeof AanpakRoute
+  '/contact': typeof ContactRoute
+  '/pijlers': typeof PijlersRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aanpak': typeof AanpakRoute
+  '/contact': typeof ContactRoute
+  '/pijlers': typeof PijlersRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aanpak': typeof AanpakRoute
+  '/contact': typeof ContactRoute
+  '/pijlers': typeof PijlersRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/aanpak' | '/contact' | '/pijlers'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/aanpak' | '/contact' | '/pijlers'
+  id: '__root__' | '/' | '/aanpak' | '/contact' | '/pijlers'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AanpakRoute: typeof AanpakRoute
+  ContactRoute: typeof ContactRoute
+  PijlersRoute: typeof PijlersRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +78,35 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aanpak': {
+      id: '/aanpak'
+      path: '/aanpak'
+      fullPath: '/aanpak'
+      preLoaderRoute: typeof AanpakRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pijlers': {
+      id: '/pijlers'
+      path: '/pijlers'
+      fullPath: '/pijlers'
+      preLoaderRoute: typeof PijlersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AanpakRoute: AanpakRoute,
+  ContactRoute: ContactRoute,
+  PijlersRoute: PijlersRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
