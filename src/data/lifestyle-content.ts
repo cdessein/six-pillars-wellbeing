@@ -18,7 +18,7 @@ export interface FaqItem {
   answer: string;
 }
 
-export const SITE_NAME = "Praktijk Helder";
+export const SITE_NAME = "Praktijk Sanitas";
 
 export const PILLARS: LifestylePillar[] = [
   {
@@ -169,6 +169,6 @@ export const FAQS: FaqItem[] = [
 export const PRACTICE_INFO = {
   address: "Voorbeeldlaan 14, 3512 AB Utrecht",
   phone: "030 – 000 00 00",
-  email: "info@praktijkhelder-voorbeeld.nl",
+  email: "info@praktijksanitas-voorbeeld.nl",
   hours: "Maandag t/m donderdag, 08:30 – 17:30",
 };

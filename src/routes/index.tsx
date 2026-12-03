@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Lifestyle geneeskunde bij Praktijk Helder: wetenschappelijk onderbouwde begeleiding op voeding, beweging, slaap, stress en herstel.",
+          `Lifestyle geneeskunde bij ${SITE_NAME}: wetenschappelijk onderbouwde begeleiding op voeding, beweging, slaap, stress en herstel.`,
       },
       { property: "og:title", content: `${SITE_NAME} — Lifestyle geneeskunde` },
       {
