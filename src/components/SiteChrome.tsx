@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
+import logoAsset from "@/assets/praktijk-sanitas-logo.jpg.asset.json";
 import { Button } from "@/components/ui/button";
 import { PRACTICE_INFO, SITE_NAME } from "@/data/lifestyle-content";
 
@@ -19,10 +20,17 @@ export function SiteHeader() {
       <div className="container-editorial flex h-16 items-center justify-between gap-4 md:h-20">
         <Link
           to="/"
-          className="font-display text-xl font-medium tracking-tight text-foreground"
+          className="flex items-center gap-3"
           onClick={() => setMenuOpen(false)}
         >
-          {SITE_NAME}
+          <img
+            src={logoAsset.url}
+            alt=""
+            className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-primary/20 md:h-12 md:w-12"
+          />
+          <span className="font-display text-xl font-medium tracking-tight text-foreground">
+            {SITE_NAME}
+          </span>
         </Link>
 
         <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-8 md:flex">
@@ -84,7 +92,14 @@ export function SiteFooter() {
     <footer className="border-t border-border bg-background py-14">
       <div className="container-editorial grid gap-10 md:grid-cols-3">
         <div>
-          <p className="font-display text-lg font-medium text-foreground">{SITE_NAME}</p>
+          <div className="flex items-center gap-3">
+            <img
+              src={logoAsset.url}
+              alt=""
+              className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-primary/20"
+            />
+            <p className="font-display text-lg font-medium text-foreground">{SITE_NAME}</p>
+          </div>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
             Wetenschappelijk onderbouwde lifestyle geneeskunde gericht op duurzaam herstel,
             energie en preventie.
