@@ -100,16 +100,16 @@ function ContactPage() {
 
           <dl className="mt-10 space-y-5 border-t border-border pt-8 text-sm">
             <div>
-              <dt className="font-medium text-foreground">Praktijkadres (voorbeeld)</dt>
+              <dt className="font-medium text-foreground">Praktijkadres</dt>
               <dd className="mt-1 text-muted-foreground">{PRACTICE_INFO.address}</dd>
             </div>
             <div>
-              <dt className="font-medium text-foreground">Telefoon & e-mail (voorbeeld)</dt>
+              <dt className="font-medium text-foreground">Telefoon & e-mail</dt>
               <dd className="mt-1 text-muted-foreground">{PRACTICE_INFO.phone}</dd>
               <dd className="text-muted-foreground">{PRACTICE_INFO.email}</dd>
             </div>
             <div>
-              <dt className="font-medium text-foreground">Spreekuurtijden (voorbeeld)</dt>
+              <dt className="font-medium text-foreground">Spreekuurtijden</dt>
               <dd className="mt-1 text-muted-foreground">{PRACTICE_INFO.hours}</dd>
             </div>
           </dl>
