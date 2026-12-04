@@ -167,10 +167,10 @@ export const FAQS: FaqItem[] = [
 ];
 
 export const PRACTICE_INFO = {
-  address: "Voorbeeldlaan 14, 3512 AB Utrecht",
-  phone: "030 – 000 00 00",
-  email: "info@praktijksanitas-voorbeeld.nl",
-  hours: "Maandag t/m donderdag, 08:30 – 17:30",
+  address: "Heidekruidstraat 20, 8420 De Haan",
+  phone: "",
+  email: "dokterkaat@praktijksanitas.be",
+  hours: "Maandag t/m vrijdag, op afspraak",
 };
 
 export const ABOUT_PARAGRAPHS: string[] = [
