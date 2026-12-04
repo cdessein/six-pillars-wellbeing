@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { Menu, X } from "lucide-react";
 
-import logoAsset from "@/assets/praktijk-sanitas-logo.jpg.asset.json";
+import logoImg from "@/assets/praktijk-sanitas-logo.jpg";
 import { Button } from "@/components/ui/button";
 import { PRACTICE_INFO, SITE_NAME } from "@/data/lifestyle-content";
 
@@ -25,7 +25,7 @@ export function SiteHeader() {
           onClick={() => setMenuOpen(false)}
         >
           <img
-            src={logoAsset.url}
+            src={logoImg}
             alt=""
             className="h-10 w-10 shrink-0 rounded-full object-cover ring-1 ring-primary/20 md:h-12 md:w-12"
           />
@@ -95,7 +95,7 @@ export function SiteFooter() {
         <div>
           <div className="flex items-center gap-3">
             <img
-              src={logoAsset.url}
+              src={logoImg}
               alt=""
               className="h-12 w-12 shrink-0 rounded-full object-cover ring-1 ring-primary/20"
             />
