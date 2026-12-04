@@ -9,6 +9,7 @@ import { PRACTICE_INFO, SITE_NAME } from "@/data/lifestyle-content";
 const NAV_LINKS = [
   { to: "/pijlers" as const, label: "De zes pijlers" },
   { to: "/aanpak" as const, label: "Aanpak" },
+  { to: "/wie-ben-ik" as const, label: "Wie ben ik?" },
   { to: "/contact" as const, label: "Contact" },
 ];
 

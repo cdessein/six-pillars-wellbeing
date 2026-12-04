@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AanpakRouteImport } from './routes/aanpak'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PijlersRouteImport } from './routes/pijlers'
+import { Route as WieBenIkRouteImport } from './routes/wie-ben-ik'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +35,25 @@ const PijlersRoute = PijlersRouteImport.update({
   path: '/pijlers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WieBenIkRoute = WieBenIkRouteImport.update({
+  id: '/wie-ben-ik',
+  path: '/wie-ben-ik',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aanpak': typeof AanpakRoute
   '/contact': typeof ContactRoute
   '/pijlers': typeof PijlersRoute
+  '/wie-ben-ik': typeof WieBenIkRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aanpak': typeof AanpakRoute
   '/contact': typeof ContactRoute
   '/pijlers': typeof PijlersRoute
+  '/wie-ben-ik': typeof WieBenIkRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +61,14 @@ export interface FileRoutesById {
   '/aanpak': typeof AanpakRoute
   '/contact': typeof ContactRoute
   '/pijlers': typeof PijlersRoute
+  '/wie-ben-ik': typeof WieBenIkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aanpak' | '/contact' | '/pijlers'
+  fullPaths: '/' | '/aanpak' | '/contact' | '/pijlers' | '/wie-ben-ik'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aanpak' | '/contact' | '/pijlers'
-  id: '__root__' | '/' | '/aanpak' | '/contact' | '/pijlers'
+  to: '/' | '/aanpak' | '/contact' | '/pijlers' | '/wie-ben-ik'
+  id: '__root__' | '/' | '/aanpak' | '/contact' | '/pijlers' | '/wie-ben-ik'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +76,7 @@ export interface RootRouteChildren {
   AanpakRoute: typeof AanpakRoute
   ContactRoute: typeof ContactRoute
   PijlersRoute: typeof PijlersRoute
+  WieBenIkRoute: typeof WieBenIkRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +109,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PijlersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/wie-ben-ik': {
+      id: '/wie-ben-ik'
+      path: '/wie-ben-ik'
+      fullPath: '/wie-ben-ik'
+      preLoaderRoute: typeof WieBenIkRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +124,7 @@ const rootRouteChildren: RootRouteChildren = {
   AanpakRoute: AanpakRoute,
   ContactRoute: ContactRoute,
   PijlersRoute: PijlersRoute,
+  WieBenIkRoute: WieBenIkRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

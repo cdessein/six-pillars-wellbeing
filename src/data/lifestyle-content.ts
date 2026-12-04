@@ -172,3 +172,12 @@ export const PRACTICE_INFO = {
   email: "info@praktijksanitas-voorbeeld.nl",
   hours: "Maandag t/m donderdag, 08:30 – 17:30",
 };
+
+export const ABOUT_PARAGRAPHS: string[] = [
+  "Ik was gedurende 36 jaar met volle overgave werkzaam als huisarts in Izegem (1985–2021). Met hart en ziel heb ik in deze lange en intensieve periode een brede klinische ervaring opgebouwd en vele patiënten mogen begeleiden in uiteenlopende levensfasen. De vertrouwensrelatie met mijn patiënten en de continuïteit van zorg stonden daarbij steeds centraal.",
+  "Na mijn actieve loopbaan als huisarts groeide mijn interesse in de integratieve geneeskunde. Deze benadering richt zich niet uitsluitend op het onderdrukken van symptomen, maar tracht vooral de onderliggende oorzaken van klachten te begrijpen. Hierbij wordt de patiënt benaderd als een geheel, met aandacht voor lichamelijke, psychische en omgevingsfactoren.",
+  "Deze verruimde kijk op gezondheid vormt vandaag een belangrijke aanvulling op mijn klassieke medische achtergrond en bepaalt mijn huidige manier van denken en werken binnen de geneeskunde.",
+];
+
+export const ABOUT_WORKING_NOTE =
+  "Ik werk met deze visie zowel vanuit een praktijk als online. Het is wel nuttig dat in ieder geval het eerste contact in de praktijk kan doorgaan. Dit geeft de mogelijkheid om uw ID in te lezen, en enkele standaardparameters (gewicht, bloeddruk, buikomtrek,…) in uw dossier op te nemen.";
