@@ -122,9 +122,10 @@ function ContactPage() {
   return (
     <section className="py-14 md:py-24">
       <div className="container-editorial grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h1 className="text-4xl font-normal leading-tight text-foreground sm:text-5xl">
-            Plan een kennismaking
+        <div className="lg:col-span-6">
+          <h1 className="text-[clamp(1.75rem,10vw,2.25rem)] font-normal leading-tight text-foreground sm:text-5xl">
+            <span className="whitespace-nowrap">Plan een raadpleging</span>{" "}
+            <span className="whitespace-nowrap">of stel je vraag</span>
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
             Stel je vraag of vraag een oriënterend gesprek aan. Je ontvangt binnen twee
@@ -148,7 +149,7 @@ function ContactPage() {
           </dl>
         </div>
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-6">
           {submittedName ? (
             <div className="rounded-lg border border-border bg-card p-8">
               <CheckCircle2 className="h-8 w-8 text-primary" />
