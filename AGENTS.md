@@ -32,3 +32,4 @@ use the editor.
 ## Architecture
 
 - Keep domain content (pillars, consultation steps, FAQs, practice info) in `src/data/lifestyle-content.ts` and render each major section on its own TanStack Router route (`/`, `/pijlers`, `/aanpak`, `/contact`) so routes stay concise and independently indexable.
+- Derive `/sitemap.xml` from TanStack Router `staticData.sitemap` flags via `src/lib/sitemap.ts` and `src/routes/sitemap[.]xml.ts` so every route makes an explicit indexability decision.

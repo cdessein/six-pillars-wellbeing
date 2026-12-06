@@ -6,6 +6,7 @@ import portretImg from "@/assets/praktijk-sanitas-portret.jpg";
 import { ABOUT_PARAGRAPHS, ABOUT_WORKING_NOTE, SITE_NAME } from "@/data/lifestyle-content";
 
 export const Route = createFileRoute("/wie-ben-ik")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: `Wie ben ik — ${SITE_NAME}` },

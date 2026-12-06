@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AanpakRouteImport } from './routes/aanpak'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as PijlersRouteImport } from './routes/pijlers'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as WieBenIkRouteImport } from './routes/wie-ben-ik'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const PijlersRoute = PijlersRouteImport.update({
   path: '/pijlers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const WieBenIkRoute = WieBenIkRouteImport.update({
   id: '/wie-ben-ik',
   path: '/wie-ben-ik',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/aanpak': typeof AanpakRoute
   '/contact': typeof ContactRoute
   '/pijlers': typeof PijlersRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wie-ben-ik': typeof WieBenIkRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/aanpak': typeof AanpakRoute
   '/contact': typeof ContactRoute
   '/pijlers': typeof PijlersRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wie-ben-ik': typeof WieBenIkRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,23 @@ export interface FileRoutesById {
   '/aanpak': typeof AanpakRoute
   '/contact': typeof ContactRoute
   '/pijlers': typeof PijlersRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
   '/wie-ben-ik': typeof WieBenIkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aanpak' | '/contact' | '/pijlers' | '/wie-ben-ik'
+  fullPaths:
+    '/' | '/aanpak' | '/contact' | '/pijlers' | '/sitemap.xml' | '/wie-ben-ik'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aanpak' | '/contact' | '/pijlers' | '/wie-ben-ik'
-  id: '__root__' | '/' | '/aanpak' | '/contact' | '/pijlers' | '/wie-ben-ik'
+  to: '/' | '/aanpak' | '/contact' | '/pijlers' | '/sitemap.xml' | '/wie-ben-ik'
+  id:
+    | '__root__'
+    | '/'
+    | '/aanpak'
+    | '/contact'
+    | '/pijlers'
+    | '/sitemap.xml'
+    | '/wie-ben-ik'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +93,7 @@ export interface RootRouteChildren {
   AanpakRoute: typeof AanpakRoute
   ContactRoute: typeof ContactRoute
   PijlersRoute: typeof PijlersRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   WieBenIkRoute: typeof WieBenIkRoute
 }
 
@@ -109,6 +127,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PijlersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/wie-ben-ik': {
       id: '/wie-ben-ik'
       path: '/wie-ben-ik'
@@ -124,6 +149,7 @@ const rootRouteChildren: RootRouteChildren = {
   AanpakRoute: AanpakRoute,
   ContactRoute: ContactRoute,
   PijlersRoute: PijlersRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
   WieBenIkRoute: WieBenIkRoute,
 }
 export const routeTree = rootRouteImport

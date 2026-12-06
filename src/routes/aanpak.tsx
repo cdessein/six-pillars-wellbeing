@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { APPROACH_STEPS, CONSULTATIONS, FAQS, SITE_NAME } from "@/data/lifestyle-content";
 
 export const Route = createFileRoute("/aanpak")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: `Aanpak & consulten — ${SITE_NAME}` },

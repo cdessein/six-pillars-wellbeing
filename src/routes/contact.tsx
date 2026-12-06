@@ -49,6 +49,7 @@ export function validateContactForm(values: ContactFormState): FormErrors {
 }
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: `Contact & kennismaking — ${SITE_NAME}` },
