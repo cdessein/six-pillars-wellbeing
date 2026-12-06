@@ -124,7 +124,7 @@ function ContactPage() {
       <div className="container-editorial grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h1 className="text-4xl font-normal leading-tight text-foreground sm:text-5xl">
-            Plan een kennismaking
+            Plan een raadpleging of stel je vraag
           </h1>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
             Stel je vraag of vraag een oriënterend gesprek aan. Je ontvangt binnen twee
