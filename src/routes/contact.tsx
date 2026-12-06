@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { submitContactForm } from "@/contact";
 import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 
@@ -72,19 +73,51 @@ function ContactPage() {
   const [values, setValues] = useState<ContactFormState>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedName, setSubmittedName] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+ async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const nextErrors = validateContactForm(values);
-    setErrors(nextErrors);
+  const nextErrors = validateContactForm(values);
+  setErrors(nextErrors);
 
-    if (Object.keys(nextErrors).length > 0) {
-      return;
-    }
+  if (Object.keys(nextErrors).length > 0) {
+    return;
+  }
+
+  setIsSubmitting(true);
+  setSubmitError(null);
+
+  try {
+    const result = await submitContactForm({
+      data: {
+        name: values.name.trim(),
+        email: values.email.trim(),
+        phone: values.phone.trim(),
+        topic: values.topic as
+          | "Kennismakingsgesprek"
+          | "Uitgebreide intake"
+          | "Algemene vraag",
+        message: values.message.trim(),
+      },
+    });
 
     setSubmittedName(values.name.trim());
     setValues(INITIAL_FORM);
+    if (!result.confirmationSent) {
+  setSubmitError(
+    "Je aanvraag is ontvangen, maar de automatische ontvangstbevestiging kon niet worden verzonden.",
+  );
   }
+  } catch (error) {
+    console.error("Contactformulier:", error);
+    setSubmitError(
+      "Je aanvraag kon momenteel niet worden verzonden. Probeer het later opnieuw.",
+    );
+  } finally {
+    setIsSubmitting(false);
+  }
+}
 
   return (
     <section className="py-14 md:py-24">
@@ -123,8 +156,8 @@ function ContactPage() {
                 Bedankt voor je aanvraag, {submittedName}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                Je aanvraag is ontvangen in dit voorbeeldformulier. Zodra een e-mailkoppeling
-                of opslag is ingesteld, worden aanvragen rechtstreeks doorgestuurd.
+                {submitError ??
+               "Je aanvraag werd goed ontvangen. Je ontvangt binnenkort een ontvangstbevestiging per e-mail. We nemen zo spoedig mogelijk contact met je op."}
               </p>
               <Button
                 type="button"
@@ -221,6 +254,11 @@ function ContactPage() {
                 <label htmlFor="contact-message" className="block text-sm font-medium text-foreground">
                   Korte toelichting
                 </label>
+                <p className="text-sm text-muted-foreground">
+                    Let op: Vermeld hier uitsluitend een algemene vraag of praktische toelichting.
+                    Vermeld geen specifieke medische informatie, diagnoses, medicatiegegevens of
+                    andere gevoelige persoonsgegevens.
+                 </p>
                 <textarea
                   id="contact-message"
                   name="message"
@@ -236,9 +274,18 @@ function ContactPage() {
                   <p className="mt-1.5 text-xs text-destructive">{errors.message}</p>
                 ) : null}
               </div>
-
-              <Button type="submit" size="lg" className="w-full sm:w-auto">
-                Aanvraag versturen
+              {submitError && (
+                <p className="text-sm text-destructive" role="alert">
+                  {submitError}
+                </p>
+              )}
+              <Button
+                type="submit"
+                size="lg"
+                className="w-full sm:w-auto"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? "Bezig met verzenden..." : "Aanvraag versturen"}
               </Button>
             </form>
           )}
