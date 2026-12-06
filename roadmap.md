@@ -5,3 +5,10 @@
 - [ ] Verify minimal practice notification, content-free receipt, applicant Reply-To for the practice notification, practice Reply-To for the receipt, validation, spam protection, deduplication and truthful success/failure states. Blocked by the implementation restriction above; the Hostinger-only RESEND_API_KEY is not available to this preview.
 
 The user reports that praktijksanitas.be is verified in Resend and a domain-restricted Sending access key is configured only in Hostinger. No further DNS changes are requested or authorized.
+
+## Sitemap XML repair
+
+- [x] Inspect the live sitemap, response headers, route flags and XML generator.
+- [x] Format the existing valid sitemap as readable, indented XML without changing its URLs or adding lastmod values.
+- [x] Parse the generated XML in tests and verify the namespace, five url/loc elements, exact locations and character encoding.
+- [x] Run the relevant tests, verify both public endpoints and check the automatic production build.
