@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { PILLARS, SITE_NAME } from "@/data/lifestyle-content";
 
 export const Route = createFileRoute("/pijlers")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: `De zes pijlers van lifestyle geneeskunde — ${SITE_NAME}` },
