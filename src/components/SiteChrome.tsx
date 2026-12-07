@@ -6,11 +6,18 @@ import logoImg from "@/assets/praktijk-sanitas-logo.jpg";
 import { Button } from "@/components/ui/button";
 import { PRACTICE_INFO, SITE_NAME } from "@/data/lifestyle-content";
 
-const NAV_LINKS = [
+// Hoofdmenu bovenaan: inhoudelijke pagina's. De pagina Contact is hier bereikbaar
+// via de actieknop "Plan kennismaking" en staat apart in de footer.
+const HEADER_NAV_LINKS = [
   { to: "/pijlers" as const, label: "De zes pijlers" },
   { to: "/aanpak" as const, label: "Aanpak" },
   { to: "/vragen" as const, label: "Vragen" },
   { to: "/wie-ben-ik" as const, label: "Wie ben ik?" },
+];
+
+// Voettekst: volledig overzicht van de site, inclusief het contactadres.
+const FOOTER_NAV_LINKS = [
+  ...HEADER_NAV_LINKS,
   { to: "/contact" as const, label: "Contact" },
 ];
 
@@ -36,7 +43,7 @@ export function SiteHeader() {
         </Link>
 
         <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-8 md:flex">
-          {NAV_LINKS.map((item) => (
+          {HEADER_NAV_LINKS.map((item) => (
             <Link
               key={item.to}
               to={item.to}
@@ -67,7 +74,7 @@ export function SiteHeader() {
           className="border-t border-border bg-background px-5 py-5 md:hidden"
         >
           <div className="flex flex-col gap-4">
-            {NAV_LINKS.map((item) => (
+            {HEADER_NAV_LINKS.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -116,7 +123,7 @@ export function SiteFooter() {
                 Startpagina
               </Link>
             </li>
-            {NAV_LINKS.map((item) => (
+            {FOOTER_NAV_LINKS.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="hover:text-foreground">
                   {item.label}
