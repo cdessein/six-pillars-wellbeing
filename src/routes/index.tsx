@@ -10,17 +10,17 @@ export const Route = createFileRoute("/")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: `${SITE_NAME} — Lifestyle geneeskunde` },
+      { title: `${SITE_NAME} — Integratieve geneeskunde` },
       {
         name: "description",
         content:
-          `Lifestyle geneeskunde bij ${SITE_NAME}: wetenschappelijk onderbouwde begeleiding op voeding, beweging, slaap, stress en herstel.`,
+          `Integratieve geneeskunde bij ${SITE_NAME}: wetenschappelijk onderbouwde begeleiding op voeding, beweging, slaap, stress en herstel.`,
       },
-      { property: "og:title", content: `${SITE_NAME} — Lifestyle geneeskunde` },
+      { property: "og:title", content: `${SITE_NAME} — Integratieve geneeskunde` },
       {
         property: "og:description",
         content:
-          "Gezondheid begint bij hoe je leeft. Ontdek de zes pijlers van lifestyle geneeskunde en plan een kennismaking.",
+          "Gezondheid begint bij hoe je leeft. Ontdek de zes pijlers van integratieve geneeskunde en plan een kennismaking.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -43,7 +43,7 @@ function Index() {
         <div className="container-editorial relative z-10">
           <div className="max-w-2xl">
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-hero-muted">
-              Lifestyle geneeskunde
+              Integratieve geneeskunde
             </p>
             <h1 className="mt-4 text-5xl font-normal leading-[1.05] text-hero-foreground sm:text-6xl lg:text-7xl">
               Gezondheid begint bij hoe je leeft.
@@ -81,7 +81,7 @@ function Index() {
               bewegen, rusten en omgaan met spanning.
             </p>
             <p>
-              Lifestyle geneeskunde gebruikt bewezen leefstijlinterventies als volwaardig
+              Integratieve geneeskunde gebruikt bewezen leefstijlinterventies als volwaardig
               onderdeel van de behandeling. Praktisch, haalbaar en altijd afgestemd op jouw
               medische situatie.
             </p>
@@ -94,7 +94,7 @@ function Index() {
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-xl">
               <h2 className="text-3xl font-normal leading-tight text-foreground sm:text-4xl">
-                De zes pijlers van leefstijlgeneeskunde
+                De zes pijlers van integratieve geneeskunde
               </h2>
               <p className="mt-3 text-base text-muted-foreground">
                 Elke pijler beïnvloedt de andere. Samen vormen ze een praktisch kompas voor
@@ -175,7 +175,7 @@ function Index() {
             </h2>
             <p className="mt-3 text-base text-band-deep-muted">
               Plan een vrijblijvend kennismakingsgesprek van 20 minuten om te bespreken wat
-              lifestyle geneeskunde voor jou kan betekenen.
+              integratieve geneeskunde voor jou kan betekenen.
             </p>
           </div>
           <Button asChild variant="bandLight" size="lg">

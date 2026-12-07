@@ -127,7 +127,7 @@ export const CONSULTATIONS = [
     name: "Oriënterende kennismaking",
     duration: "20 minuten · telefonisch of video",
     summary:
-      "Kort gesprek om je hulpvraag te bespreken en te kijken of leefstijlgeneeskunde past bij jouw situatie.",
+      "Kort gesprek om je hulpvraag te bespreken en te kijken of integratieve geneeskunde past bij jouw situatie.",
   },
   {
     name: "Uitgebreide leefstijlintake",
@@ -145,9 +145,9 @@ export const CONSULTATIONS = [
 
 export const FAQS: FaqItem[] = [
   {
-    question: "Wat is het verschil tussen lifestyle geneeskunde en reguliere zorg?",
+    question: "Wat is het verschil tussen integratieve geneeskunde en reguliere zorg?",
     answer:
-      "Lifestyle geneeskunde is een wetenschappelijk onderbouwde medische benadering die de oorzaak van chronische klachten aanpakt via leefstijl. Het vervangt reguliere zorg niet, maar vult deze aan — waar mogelijk in afstemming met je huisarts of specialist.",
+      "Integratieve geneeskunde is een wetenschappelijk onderbouwde medische benadering die de oorzaak van chronische klachten aanpakt. Het vervangt reguliere zorg niet, maar vult deze aan — waar mogelijk in afstemming met je huisarts of specialist.",
   },
   {
     question: "Heb ik een verwijzing van de huisarts nodig?",
@@ -155,7 +155,7 @@ export const FAQS: FaqItem[] = [
       "Nee, je kunt zonder verwijzing een kennismaking of intake aanvragen. Als je al onder behandeling bent bij een arts, stemmen we veranderingen rond medicatie altijd zorgvuldig af.",
   },
   {
-    question: "Voor welke klachten of doelen is leefstijlgeneeskunde geschikt?",
+    question: "Voor welke klachten of doelen is integratieve geneeskunde geschikt?",
     answer:
       "Mensen komen onder meer voor vermoeidheid, slaapproblemen, langdurige stress, verhoogde bloeddruk of bloedsuiker, gewichtsbeheersing of preventief om vitaal te blijven.",
   },

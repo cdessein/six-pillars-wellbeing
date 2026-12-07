@@ -8,17 +8,17 @@ export const Route = createFileRoute("/pijlers")({
   staticData: { sitemap: true },
   head: () => ({
     meta: [
-      { title: `De zes pijlers van lifestyle geneeskunde — ${SITE_NAME}` },
+      { title: `De zes pijlers van integratieve geneeskunde — ${SITE_NAME}` },
       {
         name: "description",
         content:
-          "Lees hoe voeding, beweging, slaap, stressreductie, sociale verbinding en middelen samen het fundament vormen van lifestyle geneeskunde.",
+          "Lees hoe voeding, beweging, slaap, stressreductie, sociale verbinding en middelen samen het fundament vormen van integratieve geneeskunde.",
       },
       { property: "og:title", content: `De zes pijlers — ${SITE_NAME}` },
       {
         property: "og:description",
         content:
-          "De zes wetenschappelijk onderbouwde pijlers van leefstijlgeneeskunde overzichtelijk uitgelegd.",
+          "De zes wetenschappelijk onderbouwde pijlers van integratieve geneeskunde overzichtelijk uitgelegd.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -33,10 +33,10 @@ function PillarsPage() {
       <section className="border-b border-border bg-band-tint py-16 md:py-24">
         <div className="container-editorial max-w-3xl">
           <h1 className="text-4xl font-normal leading-tight text-foreground sm:text-5xl">
-            De zes pijlers van lifestyle geneeskunde
+            De zes pijlers van integratieve geneeskunde
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
-            Internationaal onderzoek binnen de leefstijlgeneeskunde laat zien dat zes
+            Internationaal onderzoek binnen de integratieve geneeskunde laat zien dat zes
             samenhangende leefstijlfactoren de kern vormen van herstel, preventie en
             dagelijkse vitaliteit.
           </p>
