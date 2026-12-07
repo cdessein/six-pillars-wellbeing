@@ -8,16 +8,16 @@ import { routeTree } from "@/routeTree.gen";
 const SITEMAP_NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9";
 
 describe("Sitemap inventory", () => {
-  it("includes only the five public indexable routes and excludes /sitemap.xml", () => {
+  it("includes only the six public indexable routes and excludes /sitemap.xml", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
 
     const paths = sitemapStaticPaths(router);
 
-    expect(paths).toEqual(["/", "/aanpak", "/contact", "/pijlers", "/wie-ben-ik"]);
+    expect(paths).toEqual(["/", "/aanpak", "/contact", "/pijlers", "/vragen", "/wie-ben-ik"]);
     expect(paths).not.toContain("/sitemap.xml");
   });
 
-  it("generates a parseable sitemap with exactly five url and loc elements", () => {
+  it("generates a parseable sitemap with exactly six url and loc elements", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     const entries = sitemapStaticPaths(router).map((path) => ({ path }));
 
@@ -30,7 +30,7 @@ describe("Sitemap inventory", () => {
     expect(document.documentElement.namespaceURI).toBe(SITEMAP_NAMESPACE);
 
     const urls = Array.from(document.documentElement.children);
-    expect(urls).toHaveLength(5);
+    expect(urls).toHaveLength(6);
 
     const locations = urls.map((url) => {
       expect(url.tagName).toBe("url");
@@ -48,6 +48,7 @@ describe("Sitemap inventory", () => {
       "https://praktijksanitas.be/aanpak",
       "https://praktijksanitas.be/contact",
       "https://praktijksanitas.be/pijlers",
+      "https://praktijksanitas.be/vragen",
       "https://praktijksanitas.be/wie-ben-ik",
     ]);
     expect(document.getElementsByTagNameNS(SITEMAP_NAMESPACE, "lastmod")).toHaveLength(0);
