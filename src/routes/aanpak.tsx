@@ -3,7 +3,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 
 import consultationImg from "@/assets/consultation-calm.jpg";
 import { Button } from "@/components/ui/button";
-import { APPROACH_STEPS, CONSULTATIONS, FAQS, SITE_NAME } from "@/data/lifestyle-content";
+import { CONSULTATIONS, FAQS, SITE_NAME } from "@/data/lifestyle-content";
 
 export const Route = createFileRoute("/aanpak")({
   staticData: { sitemap: true },
@@ -53,25 +53,6 @@ function ApproachPage() {
       </section>
 
       <section className="py-16 md:py-24">
-        <div className="container-editorial">
-          <h2 className="text-3xl font-normal text-foreground sm:text-4xl">
-            In drie stappen naar duurzaam herstel
-          </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {APPROACH_STEPS.map((item) => (
-              <div key={item.step} className="border-t border-border pt-6">
-                <span className="text-sm font-medium text-highlight">{item.step}</span>
-                <h3 className="mt-2 text-xl font-normal text-foreground">{item.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-band-tint py-16 md:py-24">
         <div className="container-editorial">
           <h2 className="text-3xl font-normal text-foreground sm:text-4xl">
             Vormen van begeleiding
