@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 import consultationImg from "@/assets/consultation-calm.jpg";
 import { Button } from "@/components/ui/button";
-import { CONSULTATIONS, FAQS, SITE_NAME } from "@/data/lifestyle-content";
+import { CONSULTATIONS, SITE_NAME } from "@/data/lifestyle-content";
 
 export const Route = createFileRoute("/aanpak")({
   staticData: { sitemap: true },
@@ -76,31 +76,20 @@ function ApproachPage() {
         </div>
       </section>
 
-      <section className="py-16 md:py-24">
+      <section className="border-t border-border bg-band-tint py-16 md:py-20">
         <div className="container-editorial max-w-3xl">
-          <h2 className="text-3xl font-normal text-foreground sm:text-4xl">
-            Veelgestelde vragen
-          </h2>
-          <div className="mt-8 divide-y divide-border border-y border-border">
-            {FAQS.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-foreground md:text-lg [&::-webkit-details-marker]:hidden">
-                  <span>{faq.question}</span>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
-                </summary>
-                <p className="mt-3 pr-8 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
-
-          <div className="mt-10">
+          <p className="text-lg leading-relaxed text-foreground">
+            Heb je nog vragen over de werkwijze of raadplegingen? Bekijk onze veelgestelde vragen.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg">
               <Link to="/contact">
                 Vraag een kennismaking aan
                 <ArrowRight className="h-4 w-4" />
               </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link to="/vragen">Bekijk alle vragen</Link>
             </Button>
           </div>
         </div>
