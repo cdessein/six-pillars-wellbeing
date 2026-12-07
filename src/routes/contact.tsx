@@ -208,7 +208,7 @@ function ContactPage() {
                     aria-invalid={Boolean(errors.email)}
                     onChange={(e) => setValues((prev) => ({ ...prev, email: e.target.value }))}
                     className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
-                    placeholder="naam@voorbeeld.nl"
+                    placeholder="naam@voorbeeld.be"
                   />
                   {errors.email ? (
                     <p className="mt-1.5 text-xs text-destructive">{errors.email}</p>
