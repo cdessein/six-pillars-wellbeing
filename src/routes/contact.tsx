@@ -56,7 +56,7 @@ export const Route = createFileRoute("/contact")({
       {
         name: "description",
         content:
-          `Vraag vrijblijvend een kennismakingsgesprek of intake aan bij ${SITE_NAME} voor lifestyle geneeskunde.`,
+          `Vraag vrijblijvend een kennismakingsgesprek of intake aan bij ${SITE_NAME} voor integratieve geneeskunde.`,
       },
       { property: "og:title", content: `Contact & kennismaking — ${SITE_NAME}` },
       {

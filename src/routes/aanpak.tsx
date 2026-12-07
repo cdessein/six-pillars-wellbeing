@@ -13,7 +13,7 @@ export const Route = createFileRoute("/aanpak")({
       {
         name: "description",
         content:
-          "Ontdek hoe een traject binnen lifestyle geneeskunde verloopt: van kennismaking en uitgebreide intake tot persoonlijke begeleiding.",
+          "Ontdek hoe een traject binnen integratieve geneeskunde verloopt: van kennismaking en uitgebreide intake tot persoonlijke begeleiding.",
       },
       { property: "og:title", content: `Aanpak & consulten — ${SITE_NAME}` },
       {

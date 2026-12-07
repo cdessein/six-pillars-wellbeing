@@ -102,7 +102,7 @@ export function SiteFooter() {
             <p className="font-display text-lg font-medium text-foreground">{SITE_NAME}</p>
           </div>
           <p className="mt-2 max-w-xs text-sm leading-relaxed text-muted-foreground">
-            Wetenschappelijk onderbouwde lifestyle geneeskunde gericht op duurzaam herstel,
+            Wetenschappelijk onderbouwde integratieve geneeskunde gericht op duurzaam herstel,
             energie en preventie.
           </p>
         </div>

@@ -82,17 +82,17 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: `${SITE_NAME} — Lifestyle geneeskunde` },
+      { title: `${SITE_NAME} — Integratieve geneeskunde` },
       {
         name: "description",
         content:
-          "Wetenschappelijk onderbouwde lifestyle geneeskunde gericht op duurzaam herstel, preventie en dagelijkse vitaliteit.",
+          "Wetenschappelijk onderbouwde integratieve geneeskunde gericht op duurzaam herstel, preventie en dagelijkse vitaliteit.",
       },
-      { property: "og:title", content: `${SITE_NAME} — Lifestyle geneeskunde` },
+      { property: "og:title", content: `${SITE_NAME} — Integratieve geneeskunde` },
       {
         property: "og:description",
         content:
-          "Wetenschappelijk onderbouwde lifestyle geneeskunde gericht op duurzaam herstel, preventie en dagelijkse vitaliteit.",
+          "Wetenschappelijk onderbouwde integratieve geneeskunde gericht op duurzaam herstel, preventie en dagelijkse vitaliteit.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
