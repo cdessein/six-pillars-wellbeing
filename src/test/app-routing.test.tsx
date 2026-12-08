@@ -26,7 +26,7 @@ describe("validateContactForm", () => {
       name: "A",
       email: "ongeldig",
       phone: "abc",
-      topic: "Kennismakingsgesprek",
+      topic: "Algemene vraag",
       message: "Kort",
     });
 
@@ -41,7 +41,7 @@ describe("validateContactForm", () => {
       name: "Sanne de Vries",
       email: "sanne@voorbeeld.nl",
       phone: "",
-      topic: "Kennismakingsgesprek",
+      topic: "Algemene vraag",
       message: "Ik wil graag meer weten over een intake voor slaap en herstel.",
     });
 

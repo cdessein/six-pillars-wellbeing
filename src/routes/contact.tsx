@@ -4,7 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { PRACTICE_INFO, SITE_NAME } from "@/data/lifestyle-content";
+import { CONTACT_TOPICS, PRACTICE_INFO, SITE_NAME, type ContactTopic } from "@/data/lifestyle-content";
 
 interface ContactFormState {
   name: string;
@@ -20,7 +20,7 @@ const INITIAL_FORM: ContactFormState = {
   name: "",
   email: "",
   phone: "",
-  topic: "Kennismakingsgesprek",
+  topic: CONTACT_TOPICS[0],
   message: "",
 };
 
@@ -95,10 +95,7 @@ function ContactPage() {
         name: values.name.trim(),
         email: values.email.trim(),
         phone: values.phone.trim(),
-        topic: values.topic as
-          | "Kennismakingsgesprek"
-          | "Uitgebreide intake"
-          | "Algemene vraag",
+        topic: values.topic as ContactTopic,
         message: values.message.trim(),
       },
     });
@@ -246,9 +243,11 @@ function ContactPage() {
                   onChange={(e) => setValues((prev) => ({ ...prev, topic: e.target.value }))}
                   className="mt-1.5 w-full rounded-md border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring"
                 >
-                  <option value="Kennismakingsgesprek">Oriënterend kennismakingsgesprek</option>
-                  <option value="Uitgebreide intake">Uitgebreide leefstijlintake</option>
-                  <option value="Algemene vraag">Algemene vraag</option>
+                  {CONTACT_TOPICS.map((topic) => (
+                    <option key={topic} value={topic}>
+                      {topic}
+                    </option>
+                  ))}
                 </select>
               </div>
 

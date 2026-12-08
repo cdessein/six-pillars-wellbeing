@@ -2,15 +2,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
+import { CONTACT_TOPICS } from "@/data/lifestyle-content";
+
 const contactSchema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(254),
   phone: z.string().trim().max(30).optional().default(""),
-  topic: z.enum([
-    "Kennismakingsgesprek",
-    "Uitgebreide intake",
-    "Algemene vraag",
-  ]),
+  topic: z.enum(CONTACT_TOPICS),
   message: z.string().trim().min(10).max(2000),
 });
 
