@@ -122,26 +122,125 @@ export const APPROACH_STEPS: ApproachStep[] = [
   },
 ];
 
-export const CONSULTATIONS = [
+export type StepPlace = "locatie" | "online" | "email";
+
+export interface TrackStep {
+  number: number;
+  title: string;
+  places: StepPlace[];
+  duration?: string;
+  points: string[];
+  /** Toon een link naar Fidlab bij deze stap */
+  fidlab?: boolean;
+}
+
+export interface CareTrack {
+  id: string;
+  title: string;
+  audience: string;
+  intro: string;
+  steps: TrackStep[];
+}
+
+export interface SingleConsultation {
+  title: string;
+  duration: string;
+  places: StepPlace[];
+  summary: string;
+  note?: string;
+}
+
+export const FIDLAB_URL = "https://www.fidlab.be";
+
+export const INTRO_CONSULTATION: SingleConsultation = {
+  title: "Een oriënterende kennismaking",
+  duration: "20 minuten",
+  places: ["online"],
+  summary:
+    "Een kort gesprek, online of telefonisch, om je hulpvraag te bespreken en samen te bekijken of mijn aanpak past bij jouw situatie.",
+};
+
+export const CARE_TRACKS: CareTrack[] = [
   {
-    name: "Oriënterende kennismaking",
-    duration: "20 minuten · telefonisch of video",
-    summary:
-      "Kort gesprek om je hulpvraag te bespreken en te kijken of integratieve geneeskunde past bij jouw situatie.",
+    id: "preventief",
+    title: "Het preventief traject",
+    audience: "Voor volwassenen vanaf 18 jaar",
+    intro: "Je voelt je goed, maar wilt weten hoe je je gezondheid kunt optimaliseren.",
+    steps: [
+      {
+        number: 1,
+        title: "Gezondheidsvragenlijst",
+        places: ["email"],
+        points: ["Je vult vooraf een gezondheidsvragenlijst in, die je via e-mail ontvangt."],
+      },
+      {
+        number: 2,
+        title: "Eerste raadpleging",
+        places: ["locatie"],
+        duration: "30 minuten",
+        points: [
+          "We bespreken de ingevulde vragenlijst en voeren het nuchtere bloedonderzoek uit.",
+          "Meestal werk ik hier met de Healthcheck van Fidlab.",
+        ],
+        fidlab: true,
+      },
+      {
+        number: 3,
+        title: "Tweede raadpleging",
+        places: ["locatie", "online"],
+        duration: "60 minuten",
+        points: ["We bespreken de resultaten en vertalen ze naar gerichte adviezen."],
+      },
+    ],
   },
   {
-    name: "Uitgebreide leefstijlintake",
-    duration: "60 minuten · op locatie of online",
-    summary:
-      "Grondige inventarisatie van klachten, leefstijlfactoren en doelen, gevolgd door een helder plan op maat.",
-  },
-  {
-    name: "Vervolgconsult & evaluatie",
-    duration: "30 minuten · op locatie of online",
-    summary:
-      "Voortgang bespreken, obstakels oplossen en nieuwe stappen verankeren zodat verandering blijvend wordt.",
+    id: "uitgebreid",
+    title: "Het uitgebreide begeleidingstraject",
+    audience: "Voor volwassenen vanaf 18 jaar",
+    intro:
+      "Je hebt chronische klachten of een chronische ziekte en wilt hier dieper op ingaan.",
+    steps: [
+      {
+        number: 1,
+        title: "Voorbereiding",
+        places: ["email"],
+        points: [
+          "Je vult een gezondheidsvragenlijst in en voegt, indien mogelijk, beschikbare onderzoeksresultaten toe, zoals recente laboresultaten, verslagen van specialisten en beeldvorming.",
+        ],
+      },
+      {
+        number: 2,
+        title: "Eerste raadpleging",
+        places: ["locatie"],
+        duration: "45 tot 60 minuten",
+        points: [
+          "We bespreken de vragenlijst en je klachten.",
+          "Blijkt het uit de voorafgaande analyse nodig of nuttig, dan voeren we de Healthcheck van Fidlab uit via een nuchter bloedonderzoek.",
+        ],
+        fidlab: true,
+      },
+      {
+        number: 3,
+        title: "Tweede raadpleging",
+        places: ["locatie", "online"],
+        duration: "60 minuten",
+        points: ["We bespreken alle resultaten en maken haalbare doelen concreet."],
+      },
+    ],
   },
 ];
+
+export const FOLLOW_UP_CONSULTATION: SingleConsultation = {
+  title: "De vervolgraadpleging",
+  duration: "30 tot 60 minuten",
+  places: ["locatie", "online"],
+  summary:
+    "We bespreken de voortgang, lossen obstakels op en verankeren nieuwe stappen, zodat verandering blijvend wordt.",
+  note: "Voor een vervolgraadpleging neem je zelf contact op.",
+};
+
+export const ON_SITE_NOTE =
+  "‘Op locatie’ betekent in de praktijk of, als de afstand het toelaat, bij jou thuis.";
 
 export const FAQS: FaqItem[] = [
   {
