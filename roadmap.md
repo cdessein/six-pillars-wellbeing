@@ -12,3 +12,8 @@ The user reports that praktijksanitas.be is verified in Resend and a domain-rest
 - [x] Format the existing valid sitemap as readable, indented XML without changing its URLs or adding lastmod values.
 - [x] Parse the generated XML in tests and verify the namespace, five url/loc elements, exact locations and character encoding.
 - [x] Run the relevant tests, verify both public endpoints and check the automatic production build.
+## Sanitas Berichtenbeheer
+- [x] Read the brief and inspect the current branch, architecture, existing email integration and CSRF protection.
+- [x] Document the proposed Hostinger-only module and required configuration in `.lovable/reviews/berichtenbeheer.md`.
+- [ ] Confirm Hostinger MySQL availability and actual Node build/start settings. Blocked: these settings are not accessible here.
+- [ ] Implement and verify the authenticated MySQL-backed module and public homepage messages. Blocked: this workspace requires Cloud for new backend functionality, while the requested Hostinger-only architecture excludes it; do not enable Cloud or change hosting to bypass this restriction.
