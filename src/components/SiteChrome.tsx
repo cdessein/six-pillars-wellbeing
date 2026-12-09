@@ -136,8 +136,9 @@ export function SiteFooter() {
         <div>
           <p className="text-sm font-medium text-foreground">Praktijkgegevens</p>
           <ul className="mt-3 space-y-1.5 text-sm text-muted-foreground">
+            <li>{PRACTICE_INFO.doctor}</li>
             <li>{PRACTICE_INFO.address}</li>
-            <li>{PRACTICE_INFO.phone}</li>
+            {PRACTICE_INFO.phone ? <li>{PRACTICE_INFO.phone}</li> : null}
             <li>{PRACTICE_INFO.email}</li>
             <li>{PRACTICE_INFO.hours}</li>
           </ul>
