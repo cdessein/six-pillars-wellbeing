@@ -11,9 +11,16 @@
 ## Haalbaarheid en huidige beperking
 Een dynamische berichtenmodule met MySQL is technisch mogelijk in een echte Node.js 22-serveromgeving. Na de eenmalige installatie kunnen berichten zonder nieuwe deployment worden aangepast.
 
-De beschikbaarheid en bereikbaarheid van jouw Hostinger-MySQL-database zijn nog niet gecontroleerd. Ook de productie-startopdracht en eventuele afwijkende buildinstellingen moeten worden bevestigd.
+Volgens het aangeleverde testdocument zijn `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` en `DB_PASSWORD` inmiddels bij Hostinger ingesteld en is de applicatie daar opnieuw gebouwd en gestart. De variabelen en database zijn in deze werkruimte niet beschikbaar. De werkelijke MySQL-bereikbaarheid en de query `SELECT 1 AS database_connected` zijn daardoor nog niet uitgevoerd of bevestigd. Ook de productie-startopdracht en eventuele afwijkende buildinstellingen zijn hier niet zichtbaar.
 
 Daarnaast vereist deze Lovable-werkruimte het activeren van Lovable Cloud voordat nieuwe backendfunctionaliteit wordt geïmplementeerd. Dat conflicteert met jouw opdracht om uitsluitend de bestaande Hostinger-server en database te gebruiken. Daarom wordt Cloud niet geactiveerd en worden hier geen nieuwe database- of loginfuncties gebouwd. Dit is een beperking van deze werkruimte, niet van TanStack Start of Hostinger zelf. Een werkende Hostinger-only implementatie kan dus nog niet worden opgeleverd vanuit deze opdracht.
+
+## Begrensde connectiviteitstest — nog niet geïmplementeerd
+- `mysql2` is niet aanwezig in `package.json`; er is geen dependency toegevoegd.
+- De gevraagde test zou uitsluitend `SELECT 1 AS database_connected` uitvoeren, zonder tabellen, migraties, CRUD, beheer of login.
+- Een tijdelijke testroute mag nooit onbeveiligd publiek database-informatie teruggeven. Een aparte `DB_TEST_TOKEN` in Hostinger of een eenmalige uitvoering via de Hostinger-terminal zijn daarvoor de beoogde opties; de gebruikerskeuze is nog open.
+- De beoogde uitkomsten zijn `DATABASE_CONNECTED`, `DATABASE_CONNECTION_FAILED` en `DATABASE_CONFIGURATION_MISSING`, zonder credentials of verbindingsdetails in antwoorden of logs.
+- Er zijn geen serverbestanden, websitebestanden, dependencies of databasegegevens gewijzigd. De daadwerkelijke test moet op Hostinger draaien, waar de vijf omgevingsvariabelen beschikbaar zijn.
 
 ## Voorgestelde inrichting voor Hostinger
 - Een MySQL-database met aparte tabellen voor berichten, beheerders, intrekbare sessies en begrenzing van loginpogingen. Geen patiëntgegevens.
