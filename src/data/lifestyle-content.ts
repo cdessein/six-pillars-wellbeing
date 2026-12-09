@@ -266,6 +266,7 @@ export const FAQS: FaqItem[] = [
 ];
 
 export const PRACTICE_INFO = {
+  doctor: "Dokter Kaat Rosselle",
   address: "Heidekruidstraat 20, 8420 De Haan",
   phone: "",
   email: "dokterkaat@praktijksanitas.be",
