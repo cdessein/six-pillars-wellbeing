@@ -19,4 +19,10 @@ The user reports that praktijksanitas.be is verified in Resend and a domain-rest
 - [ ] Implement and run the protected, read-only `SELECT 1 AS database_connected` connectivity test on Hostinger. Blocked: this workspace requires Cloud for new backend functionality, while the requested Hostinger-only architecture excludes it; the Hostinger variables and database are also unavailable here. No tables, CRUD, admin pages or login may be added for this test.
 - [x] User chose a one-time Hostinger-terminal check (no test URL); script `scripts/db-check.mjs` added.
 - [ ] User runs `npm install --no-save mysql2 && node scripts/db-check.mjs` in the Hostinger terminal and reports the result.
-- [ ] Implement and verify the authenticated MySQL-backed module and public homepage messages. Blocked: this workspace requires Cloud for new backend functionality, while the requested Hostinger-only architecture excludes it; do not enable Cloud or change hosting to bypass this restriction. Wait for the user's review of the connectivity test first.
+- [x] Step 1: add the server-only MySQL pool, lazy environment configuration, parameterized-query foundation and safe unavailable fallback without changing the public site.
+- [ ] Step 2: add manual, non-destructive migrations and the standalone password-hash script.
+- [ ] Step 3: add authentication, database-backed sessions and login throttling; verify trusted Hostinger proxy information and a forged forwarding header on the separate test app before relying on client IP addresses.
+- [ ] Step 4: add message validation, Europe/Brussels publication rules, public reads and protected administration actions. MySQL privileges remain the primary SQL protection; the DDL source scan is only supplementary.
+- [ ] Step 5: add the login/admin screens and public homepage messages.
+- [ ] Step 6: add test-only `noindex, nofollow` meta/X-Robots-Tag behavior without blocking crawling through robots.txt; production indexing stays unchanged.
+- [ ] Steps 7–10: tests and build, installation documentation, separate Hostinger test-app verification, then removal of temporary IP diagnostics. Production deployment requires separate approval.

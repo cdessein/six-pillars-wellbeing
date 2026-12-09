@@ -33,3 +33,4 @@ use the editor.
 
 - Keep domain content (pillars, consultation steps, FAQs, practice info) in `src/data/lifestyle-content.ts` and render each major section on its own TanStack Router route (`/`, `/pijlers`, `/aanpak`, `/contact`) so routes stay concise and independently indexable.
 - Derive `/sitemap.xml` from TanStack Router `staticData.sitemap` flags via `src/lib/sitemap.ts` and `src/routes/sitemap[.]xml.ts` so every route makes an explicit indexability decision.
+- Sanitas Berichtenbeheer uses a lazy server-only `mysql2` pool in `src/lib/db.server.ts`; keep credentials in the deployed Node.js environment, use parameterized queries, and return an unavailable result on database failure so public messages can be omitted without breaking the homepage.

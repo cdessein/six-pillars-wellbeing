@@ -59,3 +59,15 @@ Daarnaast vereist deze Lovable-werkruimte het activeren van Lovable Cloud voorda
 
 ## Resultaat van deze beurt
 Alleen analyse uitgevoerd en deze review plus de taaklijst toegevoegd. Geen functionele websitewijzigingen, databasewijzigingen, nieuwe afhankelijkheden, Cloud-activering of publicatie. Er zijn geen implementatietests of productiebuild uitgevoerd: er is nog geen module om te testen. De bestaande contact- en e-mailwerking is niet gewijzigd.
+
+## Definitief goedgekeurde aanscherpingen
+- De loginbegrenzing vertrouwt nooit blindelings de eerste waarde van `X-Forwarded-For` of een andere bezoekersheader. Op de afzonderlijke Hostinger-testapp wordt vastgesteld welke proxyinformatie betrouwbaar is; een vervalste header wordt expliciet getest.
+- De testomgeving krijgt `noindex, nofollow` via HTML-meta en/of `X-Robots-Tag`. `robots.txt` blokkeert crawling niet, zodat zoekmachines die instructie kunnen lezen. Productie behoudt exact haar huidige robots.txt en indexeringsgedrag.
+- MySQL-bevoegdheden blijven de primaire SQL-beveiliging. De geplande test op DDL-commando’s in de broncode is alleen een aanvullende controle en geen sluitend bewijs.
+
+## Stap 1 — uitgevoerd
+- Alleen `mysql2` toegevoegd als nieuwe runtimeafhankelijkheid.
+- `src/lib/db.server.ts` bevat een luie, server-only verbindingspool. Alle vijf databasevariabelen worden pas bij het eerste queryverzoek uit `process.env` gelezen.
+- Queries gebruiken `execute(statement, parameters)` met `multipleStatements: false`; tijdstippen worden als UTC verwerkt.
+- Ontbrekende of ongeldige configuratie en databasefouten geven `null` terug. De latere publieke berichtenlezer kan daardoor alleen het berichtenblok weglaten zonder de rest van de homepage te breken.
+- Foutlogging bevat geen credentials, verbindingsdetails of berichtinhoud. Er zijn nog geen routes, schermen, tabellen, migraties, logins of productie deployments toegevoegd.
