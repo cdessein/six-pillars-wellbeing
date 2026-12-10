@@ -114,7 +114,7 @@ Er is geen standaardbeheerder en geen standaardwachtwoord. Het script maakt geen
    );
    ```
 
-5. Keep the hash only in the beheerders table; delete any temporary copies elsewhere. Alleen deze hash is nodig voor de latere login. Deel noch het wachtwoord noch databasecredentials in chat, Git of logs.
+5. Bewaar de wachtwoordhash uitsluitend in de tabel `beheerders` en verwijder eventuele tijdelijke kopieën elders. Alleen deze hash is nodig voor de latere login. Deel noch het wachtwoord noch databasecredentials in chat, Git of logs.
 
 Voor een latere wachtwoordwijziging wordt dezelfde hashprocedure gebruikt; daarna moeten bestaande sessies van die beheerder worden ingetrokken zodra de authenticatie is geïmplementeerd.
 
