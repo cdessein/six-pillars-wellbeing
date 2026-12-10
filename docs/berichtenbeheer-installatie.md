@@ -94,7 +94,7 @@ Er is geen standaardbeheerder en geen standaardwachtwoord. Het script maakt geen
    node scripts/hash-wachtwoord.mjs
    ```
 
-2. Typ een uniek wachtwoord van minimaal 12 tekens en herhaal het. De invoer is verborgen. Geef het wachtwoord nooit als commando-argument of via een pipe door.
+2. Typ een uniek wachtwoord van minimaal 12 tekens en herhaal het. De invoer is verborgen en wordt vóór vergelijking en hashing genormaliseerd naar Unicode NFC. Geef het wachtwoord nooit als commando-argument of via een pipe door.
 3. Het script toont uitsluitend een hash in de vorm `scrypt$N$r$p$salt$hash`. Bewaar het platte wachtwoord alleen in een geschikte wachtwoordkluis; het staat niet in de hash en wordt niet in een bestand geschreven.
 4. Voeg in phpMyAdmin handmatig één beheerder toe. Vervang het e-mailadres en de tijdelijke hash-aanduiding door je eigen gegevens voordat je de SQL uitvoert:
 
@@ -114,7 +114,7 @@ Er is geen standaardbeheerder en geen standaardwachtwoord. Het script maakt geen
    );
    ```
 
-5. Verwijder eventuele tijdelijke kopieën van de hash niet uit de database: alleen deze hash is nodig voor de latere login. Deel noch het wachtwoord noch databasecredentials in chat, Git of logs.
+5. Keep the hash only in the beheerders table; delete any temporary copies elsewhere. Alleen deze hash is nodig voor de latere login. Deel noch het wachtwoord noch databasecredentials in chat, Git of logs.
 
 Voor een latere wachtwoordwijziging wordt dezelfde hashprocedure gebruikt; daarna moeten bestaande sessies van die beheerder worden ingetrokken zodra de authenticatie is geïmplementeerd.
 

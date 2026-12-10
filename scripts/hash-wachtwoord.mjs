@@ -12,29 +12,32 @@ const SCRYPT_P = 1;
 const SLEUTELLENGTE = 64;
 const ZOUTLENGTE = 16;
 
-/** Retourneert uitsluitend een scrypt-hash en wist de aangeleverde buffer daarna. */
+/** Normaliseert naar Unicode NFC, retourneert uitsluitend een scrypt-hash en wist de aangeleverde buffer daarna. */
 export async function hashWachtwoord(wachtwoord) {
   if (!Buffer.isBuffer(wachtwoord)) {
     throw new TypeError("Het wachtwoord moet als Buffer worden aangeleverd.");
   }
 
-  const aantalTekens = [...wachtwoord.toString("utf8")].length;
+  const genormaliseerd = Buffer.from(wachtwoord.toString("utf8").normalize("NFC"), "utf8");
+  wachtwoord.fill(0);
+
+  const aantalTekens = [...genormaliseerd.toString("utf8")].length;
   if (aantalTekens < MINIMUM_WACHTWOORDLENGTE) {
-    wachtwoord.fill(0);
+    genormaliseerd.fill(0);
     throw new Error("Gebruik minimaal 12 tekens.");
   }
 
   const zout = randomBytes(ZOUTLENGTE);
   let afgeleideSleutel;
   try {
-    afgeleideSleutel = await scrypt(wachtwoord, zout, SLEUTELLENGTE, {
+    afgeleideSleutel = await scrypt(genormaliseerd, zout, SLEUTELLENGTE, {
       N: SCRYPT_N,
       r: SCRYPT_R,
       p: SCRYPT_P,
       maxmem: 64 * 1024 * 1024,
     });
   } finally {
-    wachtwoord.fill(0);
+    genormaliseerd.fill(0);
   }
 
   return [
@@ -77,7 +80,7 @@ function leesVerborgenWachtwoord(prompt) {
         }
 
         if (teken === "\r" || teken === "\n") {
-          const resultaat = Buffer.from(tekens.join(""), "utf8");
+          const resultaat = Buffer.from(tekens.join("").normalize("NFC"), "utf8");
           stop();
           process.stdout.write("\n");
           resolve(resultaat);
