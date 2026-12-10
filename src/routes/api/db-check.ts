@@ -1,6 +1,6 @@
 // TIJDELIJK: alleen voor de Hostinger-testapp met DB_TEST_TOKEN. Verwijderen na de geslaagde test.
 import { createFileRoute } from "@tanstack/react-router";
-import { isAuthorized, runDbCheck } from "@/lib/db-check.server";
+import { authorizationFailure, runDbCheck } from "@/lib/db-check.server";
 
 const HEADERS = {
   "Cache-Control": "no-store",
@@ -12,8 +12,13 @@ export const Route = createFileRoute("/api/db-check")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        if (!isAuthorized(request.headers.get("authorization"))) {
-          return new Response("Not Found", { status: 404, headers: HEADERS });
+        const afwijzing = authorizationFailure(request.headers.get("authorization"));
+        if (afwijzing) {
+          // TIJDELIJKE DIAGNOSE: alleen een vaste redencode, geen configuratiegegevens.
+          return new Response("Not Found", {
+            status: 404,
+            headers: { ...HEADERS, "X-Diag": afwijzing },
+          });
         }
         try {
           return Response.json(await runDbCheck(), { headers: HEADERS });

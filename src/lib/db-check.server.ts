@@ -13,15 +13,30 @@ export type DbCheckStatus =
 
 export type DbCheckResult = { status: DbCheckStatus; migraties?: number; nodeRuntime: boolean };
 
-/** Constante-tijdvergelijking; zonder (voldoende lang) ingesteld token is de route uitgeschakeld. */
-export function isAuthorized(authorizationHeader: string | null): boolean {
+export type DbCheckRejection =
+  | "token-niet-ingesteld"
+  | "token-te-kort"
+  | "header-ontbreekt"
+  | "token-onjuist";
+
+/**
+ * TIJDELIJKE DIAGNOSE: geeft alleen een vaste redencode terug, nooit waarden of lengtes.
+ * Constante-tijdvergelijking; zonder (voldoende lang) ingesteld token is de route uitgeschakeld.
+ */
+export function authorizationFailure(authorizationHeader: string | null): DbCheckRejection | null {
   const expected = process.env["DB_TEST_TOKEN"];
-  if (!expected || expected.length < MIN_TOKEN_LENGTH) return false;
+  if (!expected) return "token-niet-ingesteld";
+  if (expected.length < MIN_TOKEN_LENGTH) return "token-te-kort";
   const match = /^Bearer (.+)$/.exec(authorizationHeader ?? "");
   const given = match?.[1] ?? "";
+  if (!given) return "header-ontbreekt";
   const a = createHash("sha256").update(given, "utf8").digest();
   const b = createHash("sha256").update(expected, "utf8").digest();
-  return timingSafeEqual(a, b) && given.length > 0;
+  return timingSafeEqual(a, b) ? null : "token-onjuist";
+}
+
+export function isAuthorized(authorizationHeader: string | null): boolean {
+  return authorizationFailure(authorizationHeader) === null;
 }
 
 export async function runDbCheck(): Promise<DbCheckResult> {

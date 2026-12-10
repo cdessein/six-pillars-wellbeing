@@ -82,4 +82,33 @@ describe("tijdelijke databaseverbindingstest", () => {
       expect(json).not.toContain(geheim);
     }
   });
+
+  describe("diagnose-redencode", () => {
+    async function reden(auth: string | null) {
+      const { authorizationFailure } = await import("@/lib/db-check.server");
+      return authorizationFailure(auth);
+    }
+    it("token-niet-ingesteld", async () => {
+      configure();
+      delete process.env["DB_TEST_TOKEN"];
+      expect(await reden(`Bearer ${TOKEN}`)).toBe("token-niet-ingesteld");
+    });
+    it("token-te-kort", async () => {
+      configure();
+      process.env["DB_TEST_TOKEN"] = "kort";
+      expect(await reden("Bearer kort")).toBe("token-te-kort");
+    });
+    it.each([null, "", `Basic ${TOKEN}`, TOKEN, "Bearer "])("header-ontbreekt (%s)", async (auth) => {
+      configure();
+      expect(await reden(auth)).toBe("header-ontbreekt");
+    });
+    it("token-onjuist", async () => {
+      configure();
+      expect(await reden(`Bearer ${TOKEN}x`)).toBe("token-onjuist");
+    });
+    it("geldig token geeft geen redencode", async () => {
+      configure();
+      expect(await reden(`Bearer ${TOKEN}`)).toBeNull();
+    });
+  });
 });
