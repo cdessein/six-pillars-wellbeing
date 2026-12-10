@@ -19,6 +19,7 @@ The user reports that praktijksanitas.be is verified in Resend and a domain-rest
 - [x] Supersede the earlier terminal-only connectivity approach with the approved separate Hostinger test app; no SSH npm installation is required.
 - [x] Step 1: add the server-only MySQL pool, lazy environment configuration, parameterized-query foundation and safe unavailable fallback without changing the public site.
 - [x] Step 2: add manual, non-destructive migrations and the standalone password-hash script.
+- [ ] Temporary token-protected GET /api/db-check for the Hostinger test app (DB_TEST_TOKEN); remove in a separate commit after a successful test.
 - [ ] Step 3: add authentication, database-backed sessions and login throttling; verify trusted Hostinger proxy information and a forged forwarding header on the separate test app before relying on client IP addresses.
 - [ ] Step 4: add message validation, Europe/Brussels publication rules, public reads and protected administration actions. MySQL privileges remain the primary SQL protection; the DDL source scan is only supplementary.
 - [ ] Step 5: add the login/admin screens and public homepage messages.

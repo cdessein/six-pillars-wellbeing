@@ -16,6 +16,7 @@ import { Route as PijlersRouteImport } from './routes/pijlers'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as VragenRouteImport } from './routes/vragen'
 import { Route as WieBenIkRouteImport } from './routes/wie-ben-ik'
+import { Route as ApiDbCheckRouteImport } from './routes/api/db-check'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -52,6 +53,11 @@ const WieBenIkRoute = WieBenIkRouteImport.update({
   path: '/wie-ben-ik',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiDbCheckRoute = ApiDbCheckRouteImport.update({
+  id: '/api/db-check',
+  path: '/api/db-check',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vragen': typeof VragenRoute
   '/wie-ben-ik': typeof WieBenIkRoute
+  '/api/db-check': typeof ApiDbCheckRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vragen': typeof VragenRoute
   '/wie-ben-ik': typeof WieBenIkRoute
+  '/api/db-check': typeof ApiDbCheckRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/vragen': typeof VragenRoute
   '/wie-ben-ik': typeof WieBenIkRoute
+  '/api/db-check': typeof ApiDbCheckRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -91,6 +100,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vragen'
     | '/wie-ben-ik'
+    | '/api/db-check'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -100,6 +110,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vragen'
     | '/wie-ben-ik'
+    | '/api/db-check'
   id:
     | '__root__'
     | '/'
@@ -109,6 +120,7 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/vragen'
     | '/wie-ben-ik'
+    | '/api/db-check'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -119,6 +131,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   VragenRoute: typeof VragenRoute
   WieBenIkRoute: typeof WieBenIkRoute
+  ApiDbCheckRoute: typeof ApiDbCheckRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -172,6 +185,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof WieBenIkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/db-check': {
+      id: '/api/db-check'
+      path: '/api/db-check'
+      fullPath: '/api/db-check'
+      preLoaderRoute: typeof ApiDbCheckRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -183,6 +203,7 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   VragenRoute: VragenRoute,
   WieBenIkRoute: WieBenIkRoute,
+  ApiDbCheckRoute: ApiDbCheckRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
