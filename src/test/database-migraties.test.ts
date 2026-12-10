@@ -59,6 +59,18 @@ describe("handmatige databasemigraties", () => {
     expect(tweede).toContain("INDEX idx_login_pogingen_bijgewerkt (bijgewerkt_utc)");
   });
 
+  it("behoudt beide exacte MariaDB-validatieregels ondanks de phpMyAdmin-parserwaarschuwing", async () => {
+    const eerste = (await leesMigratie("001_berichten.sql")).replace(/\s+/g, " ");
+
+    expect(eerste).toContain(
+      "CONSTRAINT chk_berichten_link CHECK ( (link_url IS NULL AND link_tekst IS NULL AND nieuw_tabblad = 0) OR (link_url IS NOT NULL AND link_tekst IS NOT NULL) )",
+    );
+    expect(eerste).toContain(
+      "CONSTRAINT chk_berichten_publicatieperiode CHECK ( einde_utc IS NULL OR start_utc IS NULL OR einde_utc > start_utc )",
+    );
+    expect(eerste.match(/CONSTRAINT chk_berichten_(?:link|publicatieperiode) CHECK/g)).toHaveLength(2);
+  });
+
   it("bevat geen destructieve schema- of bevoegdhedencommando's", async () => {
     const gecombineerd = `${await leesMigratie("001_berichten.sql")}\n${await leesMigratie("002_beheer.sql")}`;
 
