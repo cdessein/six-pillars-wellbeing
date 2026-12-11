@@ -70,7 +70,7 @@ function AboutPage() {
 
           <div className="mt-12 rounded-lg border border-border bg-card p-6 md:p-8">
             <p className="text-xs font-medium uppercase tracking-wider text-highlight">
-              Werken in de praktijk en online
+              Werken op locatie en online
             </p>
             <p className="mt-3 text-base leading-relaxed text-card-foreground md:text-lg">
               {ABOUT_WORKING_NOTE}

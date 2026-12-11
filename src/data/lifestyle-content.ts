@@ -312,7 +312,7 @@ export const ABOUT_PARAGRAPHS: string[] = [
 ];
 
 export const ABOUT_WORKING_NOTE =
-  "Ik werk met deze visie zowel vanuit een praktijk als online. Het is wel nuttig dat in ieder geval het eerste contact in de praktijk kan doorgaan. Dit geeft de mogelijkheid om uw ID in te lezen, en enkele standaardparameters (gewicht, bloeddruk, buikomtrek,…) in uw dossier op te nemen.";
+  "Ik werk zowel op locatie als online, steeds vanuit dezelfde visie. Het is wel aangewezen dat minstens het eerste contact fysiek plaatsvindt, hetzij in de praktijk, hetzij bij jou thuis indien de afstand dit toelaat.";
 /** Keuzes in het contactformulier; namen gelijk aan de vormen van begeleiding op Aanpak. */
 export const CONTACT_TOPICS = [
   "Algemene vraag",
