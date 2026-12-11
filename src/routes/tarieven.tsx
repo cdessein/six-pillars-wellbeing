@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 
+import { TARIFF_TRACKS } from "@/config/pricing";
 import {
   SITE_NAME,
   TARIFF_EXCLUSIONS,
   TARIFF_INCLUDED,
   TARIFF_PAYMENT_PARAGRAPHS,
-  TARIFF_TRACKS,
 } from "@/data/lifestyle-content";
 
 export const Route = createFileRoute("/tarieven")({

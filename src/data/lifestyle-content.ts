@@ -231,54 +231,7 @@ export const CARE_TRACKS: CareTrack[] = [
   },
 ];
 
-export interface TariffConsultation {
-  label: string;
-  amount: number;
-  optional?: boolean;
-}
-
-export interface TariffTrack {
-  id: string;
-  title: string;
-  description: string;
-  consultations: TariffConsultation[];
-  totals: {
-    consultations: number;
-    amount: number;
-  }[];
-}
-
-export const TARIFF_TRACKS: TariffTrack[] = [
-  {
-    id: "preventief",
-    title: "Preventief traject",
-    description: "Een eerste kennismaking en gerichte begeleiding.",
-    consultations: [
-      { label: "Eerste raadpleging", amount: 30 },
-      { label: "Tweede raadpleging", amount: 50 },
-      { label: "Derde raadpleging", amount: 50, optional: true },
-    ],
-    totals: [
-      { consultations: 2, amount: 80 },
-      { consultations: 3, amount: 130 },
-    ],
-  },
-  {
-    id: "uitgebreid",
-    title: "Uitgebreid begeleidingstraject",
-    description: "Meer ruimte voor persoonlijke begeleiding en opvolging.",
-    consultations: [
-      { label: "Eerste raadpleging", amount: 75 },
-      { label: "Tweede raadpleging", amount: 75 },
-      { label: "Derde raadpleging", amount: 75, optional: true },
-    ],
-    totals: [
-      { consultations: 2, amount: 150 },
-      { consultations: 3, amount: 225 },
-    ],
-  },
-];
-
+/** Tariefbedragen staan in src/config/pricing.ts; hier alleen de toelichtende tekst. */
 export const TARIFF_INCLUDED = [
   "De voorbereiding van de raadpleging, waaronder het verwerken van de ingevulde medische vragenlijst en de vooraf bezorgde medische informatie.",
   "De gereserveerde tijd voor de persoonlijke raadpleging.",
