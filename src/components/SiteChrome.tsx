@@ -11,15 +11,13 @@ import { PRACTICE_INFO, SITE_NAME } from "@/data/lifestyle-content";
 const HEADER_NAV_LINKS = [
   { to: "/pijlers" as const, label: "De zes pijlers" },
   { to: "/aanpak" as const, label: "Aanpak" },
+  { to: "/tarieven" as const, label: "Tarieven" },
   { to: "/vragen" as const, label: "Vragen" },
   { to: "/wie-ben-ik" as const, label: "Wie ben ik?" },
 ];
 
 // Voettekst: volledig overzicht van de site, inclusief het contactadres.
-const FOOTER_NAV_LINKS = [
-  ...HEADER_NAV_LINKS,
-  { to: "/contact" as const, label: "Contact" },
-];
+const FOOTER_NAV_LINKS = [...HEADER_NAV_LINKS, { to: "/contact" as const, label: "Contact" }];
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -27,11 +25,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-background/92 backdrop-blur-md">
       <div className="container-editorial flex h-16 items-center justify-between gap-4 md:h-20">
-        <Link
-          to="/"
-          className="flex items-center gap-3"
-          onClick={() => setMenuOpen(false)}
-        >
+        <Link to="/" className="flex items-center gap-3" onClick={() => setMenuOpen(false)}>
           <img
             src={logoImg}
             alt=""
@@ -42,7 +36,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Hoofdnavigatie" className="hidden items-center gap-8 lg:flex">
           {HEADER_NAV_LINKS.map((item) => (
             <Link
               key={item.to}
@@ -59,7 +53,7 @@ export function SiteHeader() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-secondary md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-md text-foreground hover:bg-secondary lg:hidden"
           aria-label={menuOpen ? "Sluit menu" : "Open menu"}
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((open) => !open)}
@@ -71,7 +65,7 @@ export function SiteHeader() {
       {menuOpen ? (
         <nav
           aria-label="Mobiele navigatie"
-          className="border-t border-border bg-background px-5 py-5 md:hidden"
+          className="border-t border-border bg-background px-5 py-5 lg:hidden"
         >
           <div className="flex flex-col gap-4">
             {HEADER_NAV_LINKS.map((item) => (
