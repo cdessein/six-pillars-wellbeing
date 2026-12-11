@@ -25,7 +25,8 @@ export const PILLARS: LifestylePillar[] = [
     id: "voeding",
     number: "01",
     title: "Voeding",
-    shortText: "Onbewerkte, volwaardige voeding als brandstof voor herstel, energie en stofwisseling.",
+    shortText:
+      "Onbewerkte, volwaardige voeding als brandstof voor herstel, energie en stofwisseling.",
     detail:
       "Voeding beïnvloedt dagelijks je bloedsuiker, darmgezondheid en ontstekingsniveau. Samen kijken we naar een voedingspatroon dat medisch onderbouwd is én past in je gewone week.",
     focusPoints: [
@@ -64,7 +65,8 @@ export const PILLARS: LifestylePillar[] = [
     id: "stress",
     number: "04",
     title: "Stress & veerkracht",
-    shortText: "Chronische spanning herkennen en de balans tussen inspanning en ontspanning herstellen.",
+    shortText:
+      "Chronische spanning herkennen en de balans tussen inspanning en ontspanning herstellen.",
     detail:
       "Langdurige stress houdt het lichaam in een constante staat van paraatheid. Met concrete technieken en grenzen verlagen we de fysieke stressrespons stap voor stap.",
     focusPoints: [
@@ -197,8 +199,7 @@ export const CARE_TRACKS: CareTrack[] = [
     id: "uitgebreid",
     title: "Het uitgebreide begeleidingstraject",
     audience: "Voor volwassenen vanaf 18 jaar",
-    intro:
-      "Je hebt chronische klachten of een chronische ziekte en wilt hier dieper op ingaan.",
+    intro: "Je hebt chronische klachten of een chronische ziekte en wilt hier dieper op ingaan.",
     steps: [
       {
         number: 1,
@@ -227,6 +228,31 @@ export const CARE_TRACKS: CareTrack[] = [
         points: ["We bespreken alle resultaten en maken haalbare doelen concreet."],
       },
     ],
+  },
+];
+
+/** Tariefbedragen staan in src/config/pricing.ts; hier alleen de toelichtende tekst. */
+export const TARIFF_INCLUDED = [
+  "De voorbereiding van de raadpleging, waaronder het verwerken van de ingevulde medische vragenlijst en de vooraf bezorgde medische informatie.",
+  "De gereserveerde tijd voor de persoonlijke raadpleging.",
+  "De administratieve verwerking en opvolging van jouw dossier in een beveiligde medische omgeving.",
+];
+
+export const TARIFF_PAYMENT_PARAGRAPHS = [
+  "Er wordt gewerkt volgens de derdebetalersregeling. Het vermelde tarief is het bedrag dat je zelf betaalt.",
+  "De mutualiteit voorziet geen bijkomende terugbetaling van deze raadplegingen. Het aangerekende bedrag is dus volledig ten laste van jezelf.",
+];
+
+export const TARIFF_EXCLUSIONS = [
+  {
+    title: "Diagnostische onderzoeken:",
+    description:
+      "bijvoorbeeld bloedonderzoek. Deze kosten worden rechtstreeks door het labo aan jou aangerekend.",
+  },
+  {
+    title: "Supplementen:",
+    description:
+      "eventuele voorgestelde voedingssupplementen of andere producten die je zelf aankoopt.",
   },
 ];
 
