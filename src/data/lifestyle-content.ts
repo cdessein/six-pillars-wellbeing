@@ -239,7 +239,7 @@ export const TARIFF_INCLUDED = [
 ];
 
 export const TARIFF_PAYMENT_PARAGRAPHS = [
-  "Er wordt gewerkt volgens de derdebetalersregeling. Het vermelde tarief is het bedrag dat je zelf betaalt (remgeld en eventuele supplementen).",
+  "Er wordt gewerkt volgens de derdebetalersregeling. Het vermelde tarief is het bedrag dat je zelf betaalt.",
   "De mutualiteit voorziet geen bijkomende terugbetaling van deze raadplegingen. Het aangerekende bedrag is dus volledig ten laste van jezelf.",
 ];
 
