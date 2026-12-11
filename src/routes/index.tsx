@@ -101,13 +101,6 @@ function Index() {
                 duurzame gezondheid.
               </p>
             </div>
-            <Link
-              to="/pijlers"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-            >
-              Lees de volledige uitleg
-              <ArrowRight className="h-4 w-4" />
-            </Link>
           </div>
 
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -127,6 +120,15 @@ function Index() {
                 </p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-8">
+            <Button asChild variant="link" className="group min-h-11 justify-start px-0">
+              <Link to="/pijlers">
+                Lees de volledige uitleg
+                <ArrowRight aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1 motion-reduce:transition-none" />
+              </Link>
+            </Button>
           </div>
         </div>
       </section>
@@ -159,8 +161,11 @@ function Index() {
               ))}
             </ol>
             <div className="mt-8">
-              <Button asChild variant="outline" size="lg">
-                <Link to="/aanpak">Bekijk onze aanpak</Link>
+              <Button asChild variant="link" className="group min-h-11 justify-start px-0">
+                <Link to="/aanpak">
+                  Bekijk onze aanpak
+                  <ArrowRight aria-hidden="true" className="transition-transform motion-safe:group-hover:translate-x-1 motion-reduce:transition-none" />
+                </Link>
               </Button>
             </div>
           </div>

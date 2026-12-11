@@ -106,21 +106,27 @@ export const PILLARS: LifestylePillar[] = [
 export const APPROACH_STEPS: ApproachStep[] = [
   {
     step: "Stap 1",
-    title: "Kennismaking & volledige anamnese",
+    title: "Informatie verzamelen",
     description:
-      "We nemen de tijd voor je medische voorgeschiedenis, klachten, energieverloop en dagelijkse realiteit.",
+      "Aan de hand van een vooraf ingevulde medische vragenlijst brengen we jouw gezondheidssituatie, klachten en persoonlijke aandachtspunten in kaart. Zo kunnen we tijdens de eerste raadpleging meteen gerichter aan de slag.",
   },
   {
     step: "Stap 2",
-    title: "Persoonlijk leefstijlplan",
+    title: "Kennismaking en verdere analyse",
     description:
-      "Op basis van de zes pijlers kiezen we twee tot drie concrete aandachtspunten met de grootste gezondheidswinst.",
+      "Tijdens het eerste contact bespreken we jouw situatie en verzamelen we waar nodig bijkomende informatie. Afhankelijk van jouw behoeften kan dit bijvoorbeeld via een Healthcheck (bloedafname, desgewenst ter plaatse), een speekseltest voor cortisol of aanvullende medische beeldvorming.",
   },
   {
     step: "Stap 3",
-    title: "Begeleiding & bijsturen",
+    title: "Een persoonlijk plan",
     description:
-      "In vervolgconsulten evalueren we wat werkt, meten we voortgang en passen we het plan aan je leven aan.",
+      "Op basis van alle verzamelde informatie en onderzoeksresultaten formuleren we concrete, haalbare en op jouw situatie afgestemde voorstellen. Samen bekijken we welke stappen voor jou het meest aangewezen zijn.",
+  },
+  {
+    step: "Stap 4",
+    title: "Begeleiding en bijsturing (indien gewenst)",
+    description:
+      "Verandering vraagt soms tijd. We volgen samen de evolutie op, evalueren wat werkt en meten waar mogelijk de vooruitgang. Indien nodig sturen we het persoonlijke plan bij, afgestemd op jouw ervaringen en behoeften.",
   },
 ];
 
