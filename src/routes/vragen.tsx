@@ -45,14 +45,19 @@ function QuestionsPage() {
         <div className="container-editorial max-w-3xl">
           <div className="divide-y divide-border border-y border-border">
             {FAQS.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-left text-base font-medium text-foreground md:text-lg [&::-webkit-details-marker]:hidden">
+              <details key={faq.question} className="group py-6">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-4 text-left text-base font-medium text-foreground md:text-lg [&::-webkit-details-marker]:hidden">
                   <span>{faq.question}</span>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-open:rotate-180" />
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="mt-0.5 h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180 md:mt-1"
+                  />
                 </summary>
-                <p className="mt-3 pr-8 text-sm leading-relaxed text-muted-foreground md:text-base">
-                  {faq.answer}
-                </p>
+                <div className="mt-4 space-y-4 text-base leading-relaxed text-muted-foreground md:max-w-3xl">
+                  {faq.answer.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
               </details>
             ))}
           </div>
