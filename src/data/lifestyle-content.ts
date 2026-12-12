@@ -15,7 +15,8 @@ export interface ApproachStep {
 
 export interface FaqItem {
   question: string;
-  answer: string;
+  /** Eén tekst per alinea van het antwoord. */
+  answer: string[];
 }
 
 export const SITE_NAME = "Praktijk Sanitas";
@@ -277,23 +278,48 @@ export const ON_SITE_NOTE =
 export const FAQS: FaqItem[] = [
   {
     question: "Wat is het verschil tussen integratieve geneeskunde en reguliere zorg?",
-    answer:
+    answer: [
       "Integratieve geneeskunde is een wetenschappelijk onderbouwde medische benadering die de oorzaak van chronische klachten aanpakt. Het vervangt reguliere zorg niet, maar vult deze aan — waar mogelijk in afstemming met je huisarts of specialist.",
+    ],
   },
   {
     question: "Heb ik een verwijzing van de huisarts nodig?",
-    answer:
+    answer: [
       "Nee, je kunt zonder verwijzing een kennismaking of intake aanvragen. Als je al onder behandeling bent bij een arts, stemmen we veranderingen rond medicatie altijd zorgvuldig af.",
+    ],
   },
   {
-    question: "Voor welke klachten of doelen is integratieve geneeskunde geschikt?",
-    answer:
-      "Mensen komen onder meer voor vermoeidheid, slaapproblemen, langdurige stress, verhoogde bloeddruk of bloedsuiker, gewichtsbeheersing of preventief om vitaal te blijven.",
+    question: "Voor welke klachten of doelen is integratieve geneeskunde bedoeld?",
+    answer: [
+      "Mensen komen onder meer voor vermoeidheid, slaapproblemen, langdurige stress, verhoogde bloeddruk of bloedsuiker, gewichtsbeheersing en andere gezondheidsdoelen.",
+      "Ook wanneer je geen specifieke klachten hebt, kan het zinvol zijn om beïnvloedbare risicofactoren in kaart te brengen en te bekijken hoe je je gezondheid op langere termijn kunt ondersteunen.",
+      "Ook mensen met een gediagnosticeerde chronische aandoening kunnen bij mij terecht voor aanvullende begeleiding. We bekijken welke aanpassingen in levensstijl en ondersteunende maatregelen kunnen bijdragen aan een betere levenskwaliteit en, waar mogelijk, een gunstiger gezondheidsverloop. Dit kan bijvoorbeeld bij MS, de ziekte van Parkinson of kwaadaardige aandoeningen. Deze begeleiding vervangt uiteraard nooit de behandeling door de behandelende arts of specialist.",
+    ],
   },
   {
-    question: "Kan ik ook online een consult volgen?",
-    answer:
-      "Ja. Zowel het kennismakingsgesprek als de intake en vervolgconsulten kunnen plaatsvinden op de praktijk of via een beveiligd videogesprek.",
+    question: "Waarvoor kan ik niet bij jou terecht?",
+    answer: [
+      "Mijn begeleiding is aanvullend en vervangt jouw huisarts niet. Voor herhaalvoorschriften, medische attesten en het beheer van je Globaal Medisch Dossier (GMD) blijf je bij je huisarts terechtkunnen.",
+      "Ook voor acute of dringende medische problemen kan je niet bij mij terecht.",
+      "Daarnaast voer ik geen klassieke preventieve onderzoeken uit, zoals vaccinaties, gewone bloedafnames of uitstrijkjes. Hiervoor kan je terecht bij je huisarts of de aangewezen zorgverlener.",
+    ],
+  },
+  {
+    question: "Wat is de rol van voedingssupplementen?",
+    answer: [
+      "Voedingssupplementen kunnen in bepaalde situaties een nuttige aanvulling zijn, maar zijn nooit een gemakkelijke oplossing of een doel op zich.",
+      "Wanneer ik supplementen adviseer, gebeurt dat op basis van jouw individuele situatie en de beschikbare wetenschappelijke gegevens op dat ogenblik.",
+      "Ik verkoop zelf geen voedingssupplementen. Ik kan je wel helpen bij het vinden van betrouwbare leveranciers en websites.",
+    ],
+  },
+  {
+    question: "Kan ik ook online een raadpleging volgen?",
+    answer: [
+      "Ja. Online raadplegingen zijn mogelijk, zowel voor opvolging als voor verdere begeleiding.",
+      "Vooraf kan een oriënterende kennismaking plaatsvinden, telefonisch of online. De eerste inhoudelijke raadpleging vindt echter bij voorkeur fysiek plaats, hetzij in de praktijk, hetzij bij jou thuis indien de afstand dit toelaat.",
+      "Zo kan ik je identiteitskaart inlezen en relevante parameters zoals bloeddruk, gewicht en buikomtrek meten en in je dossier registreren.",
+      "Daarna kunnen we, afhankelijk van jouw situatie en de aard van de opvolging, ook online verder werken.",
+    ],
   },
 ];
 
