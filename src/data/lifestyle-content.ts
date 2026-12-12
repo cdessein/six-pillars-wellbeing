@@ -316,7 +316,8 @@ export const FAQS: FaqItem[] = [
     question: "Kan ik ook online een raadpleging volgen?",
     answer: [
       "Ja. Online raadplegingen zijn mogelijk, zowel voor opvolging als voor verdere begeleiding.",
-      "De eerste raadpleging vindt echter bij voorkeur fysiek plaats, hetzij in de praktijk, hetzij bij jou thuis indien de afstand dit toelaat. Zo kan ik je identiteitskaart inlezen en relevante parameters zoals bloeddruk, gewicht en buikomtrek meten en in je dossier registreren.",
+      "Vooraf kan een oriënterende kennismaking plaatsvinden, telefonisch of online. De eerste inhoudelijke raadpleging vindt echter bij voorkeur fysiek plaats, hetzij in de praktijk, hetzij bij jou thuis indien de afstand dit toelaat.",
+      "Zo kan ik je identiteitskaart inlezen en relevante parameters zoals bloeddruk, gewicht en buikomtrek meten en in je dossier registreren.",
       "Daarna kunnen we, afhankelijk van jouw situatie en de aard van de opvolging, ook online verder werken.",
     ],
   },
