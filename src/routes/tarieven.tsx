@@ -120,7 +120,7 @@ function TariffsPage() {
           </div>
           <div className="lg:col-span-8">
             <p className="text-base leading-relaxed text-muted-foreground">
-              De tarieven omvatten meer dan alleen de tijd van de raadpleging. Ze omvatten ook:
+              De tarieven omvatten de volledige dienstverlening rond jouw raadpleging, zowel vóór, tijdens als na het persoonlijke contact.
             </p>
             <ul className="mt-6 space-y-4">
               {TARIFF_INCLUDED.map((item) => (
